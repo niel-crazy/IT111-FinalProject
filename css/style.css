@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&display=swap");
 :root {
   --bg: #02070b;
   --surface: #07151d;
@@ -10,6 +11,7 @@
   --good: #4ade9a;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --font-accent: "Orbitron", "Space Grotesk", system-ui, sans-serif;
   color-scheme: dark;
 }
 * {
@@ -181,14 +183,27 @@ nav a[aria-current="page"] {
   font-weight: 600;
   margin-bottom: 18px;
 }
-.hero h1 {
-  font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+/* One shared style for the main heading (h1) on all three pages */
+.hero h1,
+.content-hero h1,
+.protection-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
   font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
-.hero h1 em {
-  font-family: "Sora", sans-serif;
+/* Highlighted words: a different font (Orbitron) in neon green */
+.hero h1 em,
+.content-hero h1 em,
+.protection-hero h1 em {
+  font-family: var(--font-accent);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.86em; /* Orbitron is wide, this keeps it balanced */
+  letter-spacing: 0.01em;
   color: #39ff14;
+  text-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
 }
 .hero p.lead {
   margin-top: 22px;
@@ -266,7 +281,6 @@ nav a[aria-current="page"] {
 }
 
 .content-hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
   max-width: 20ch;
   margin-inline: auto;
   text-align: center;
@@ -274,12 +288,6 @@ nav a[aria-current="page"] {
 .content-hero .hero-copy {
   max-width: none;
   text-align: center;
-}
-.content-hero h1 em {
-  font-family: "Orbitron", sans-serif;
-  font-style: normal;
-  color: #39ff14;
-  text-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
 }
 .content-hero p {
   margin: 18px auto 0;
@@ -387,7 +395,6 @@ nav a[aria-current="page"] {
   text-align: center;
 }
 .protection-hero .wrap h1 {
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
   max-width: 20ch;
   margin-inline: auto;
   text-align: center;
@@ -397,12 +404,6 @@ nav a[aria-current="page"] {
   margin-top: 18px;
   color: #c3dbe3;
   max-width: 56ch;
-}
-
-.protection-hero em {
-  font-style: normal;
-  color: #39ff14;
-  text-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
 }
 section.block {
   padding-block: 72px;
@@ -473,9 +474,6 @@ section.block + section.block {
     inset 0 0 0 1px var(--accent),
     inset 0 0 40px rgba(34, 228, 240, 0.35);
 }
-.g4 .card p {
-  color: var(--fg);
-}
 .card:hover h3,
 .card:active h3,
 .card:focus-within h3 {
@@ -491,6 +489,9 @@ section.block + section.block {
 .card:focus-within .icon {
   background: var(--accent);
   color: var(--accent-ink);
+}
+.g4 .card p {
+  color: var(--fg);
 }
 .card:hover ul.plain li,
 .card:active ul.plain li {
@@ -572,12 +573,6 @@ ul.plain li::before {
 }
 .page-title {
   padding-block: 64px 8px;
-}
-.page-title h1 {
-  font-size: clamp(2rem, 4.4vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  max-width: 18ch;
 }
 .page-title p {
   margin-top: 14px;
@@ -1016,16 +1011,14 @@ footer h3 {
   .card {
     transition: none;
   }
-  .card:hover,
-  .card:active {
-    transform: none;
-  }
   .hero,
   .content-hero,
   .protection-hero {
     position: static;
   }
 }
+
+
 .hero,
 .content-hero,
 .protection-hero {
@@ -1079,6 +1072,7 @@ footer h3 {
 .protection-hero + section.block .card li {
   font-size: 1.1rem;
 }
+
 .hero ~ section.block,
 .content-hero ~ section.block,
 .protection-hero ~ section.block {
