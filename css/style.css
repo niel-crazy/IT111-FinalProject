@@ -483,6 +483,9 @@ section.block + section.block {
     inset 0 0 0 1px var(--accent),
     inset 0 0 40px rgba(34, 228, 240, 0.35);
 }
+.g4 .card p {
+  color: var(--fg);
+}
 .card:hover h3,
 .card:active h3,
 .card:focus-within h3 {
